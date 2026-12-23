@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';script-src 'unsafe-inline';style-src 'unsafe-inline';img-src blob: data:;connect-src https://script.google.com https://script.googleusercontent.com;base-uri 'none';form-action 'none'">
+<meta name="referrer" content="no-referrer"><meta name="robots" content="noindex,nofollow"><meta name="color-scheme" content="light dark"><meta name="format-detection" content="telephone=no">
+<title>אכלתי</title>
+<style>
+:root{--text-primary:#191919;--text-secondary:#666;--surface-2:#fff;--border:rgba(0,0,0,.09);--border-strong:#c9c9ce;--bg-neutral:#f2f2f4}
+@media(prefers-color-scheme:dark){:root{--text-primary:#f0f0f0;--text-secondary:#a0a0a6;--surface-2:#17171a;--border:rgba(255,255,255,.1);--border-strong:#55555c;--bg-neutral:#26262b}}
+html{background:var(--surface-2);-webkit-text-size-adjust:100%}
+body{margin:0;font-family:-apple-system,system-ui,sans-serif;background:var(--surface-2)}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+</style></head><body>
+<style>
+#ax{--v:#6a4ce2;direction:rtl;color:var(--text-primary);background:var(--surface-2);border:.5px solid var(--border);border-radius:26px;padding:18px 14px 14px;font-size:15px;line-height:1.35}
+@media(prefers-color-scheme:dark){#ax{--v:#9887ef}}
+[data-mode=light] #ax{--v:#6a4ce2}[data-mode=dark] #ax{--v:#9887ef}
+#ax button{font:inherit;color:inherit;cursor:pointer;background:transparent;border:0;margin:0;padding:0;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+#ax button:active{transform:scale(.97)}
+#ax b{font-weight:500}
+#ax .s{color:var(--text-secondary);font-size:13px}
+#ax .row{display:flex;align-items:center;justify-content:space-between;gap:10px}
+#ax .day{min-height:36px;padding:0 14px;border-radius:18px;font-size:13px;background:var(--bg-neutral)}
+#ax .day[aria-pressed=true]{background:color-mix(in srgb,var(--v) 16%,transparent);color:var(--v)}
+#ax .top{display:grid;grid-template-columns:1fr 1fr;gap:16px;padding:10px 2px 16px}
+#ax .top b{font-size:28px;line-height:1.2}
+#ax .bar{display:flex;height:8px;border-radius:4px;overflow:hidden;margin-top:6px;background:color-mix(in srgb,var(--v) 14%,transparent)}
+#ax .bar i{display:block;height:100%;background:var(--v);transition:width .25s}
+#ax .bar i+i{opacity:.45}
+#ax .find{display:grid;grid-template-columns:minmax(0,1fr) 48px;gap:8px;margin-bottom:10px}
+#ax input[type=text]{font:inherit;font-size:16px;color:inherit;width:100%;height:48px;border-radius:24px;border:0;padding:0 18px;margin:0;background:var(--bg-neutral);outline:0;box-sizing:border-box}
+#ax input[type=text]:focus{box-shadow:0 0 0 2px var(--v)}
+#ax .cam{width:48px;height:48px;border-radius:24px;background:color-mix(in srgb,var(--v) 16%,transparent);color:var(--v);display:grid;place-items:center}
+#ax .g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+#ax .t{border-radius:18px;padding:10px;background:var(--bg-neutral);min-width:0}
+#ax .t.on{background:color-mix(in srgb,var(--v) 15%,transparent);box-shadow:inset 0 0 0 1.5px var(--v)}
+#ax .a{display:grid;grid-template-columns:44px minmax(0,1fr);align-items:center;gap:10px;text-align:right;width:100%;min-height:46px}
+#ax .a svg{width:44px;height:44px;border-radius:13px;display:block}
+#ax .a b,#ax .a .s{display:block}
+#ax .a .s{font-size:12px}
+#ax .q{display:flex;align-items:center;justify-content:space-between;direction:ltr;margin-top:8px}
+#ax .q button{width:36px;height:36px;border-radius:18px;font-size:18px;color:var(--v);background:var(--surface-2)}
+#ax .q b{font-size:17px;min-width:24px;text-align:center}
+#ax .more{width:100%;height:44px;color:var(--v)}
+#ax .new{width:100%;min-height:56px;border-radius:18px;padding:6px 14px;margin-bottom:8px;text-align:right;color:var(--v);background:color-mix(in srgb,var(--v) 12%,transparent)}
+#ax .pk{margin:0;min-height:64px}
+#ax .p{border-radius:20px;padding:14px;margin-bottom:10px;background:color-mix(in srgb,var(--v) 9%,transparent)}
+#ax .p h3{font-size:18px;font-weight:500;margin:0}
+#ax .c{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}
+#ax .c button{min-height:38px;padding:0 14px;border-radius:19px;background:var(--surface-2)}
+#ax .c [aria-pressed=true]{background:var(--v);color:var(--surface-2)}
+#ax .l{width:100%;min-height:50px;text-align:right;border-top:.5px solid var(--border)}
+#ax .sw{width:50px;height:30px;border-radius:15px;padding:3px;box-sizing:border-box;flex:none;background:var(--border-strong);transition:background .2s}
+#ax .sw i{display:block;width:24px;height:24px;border-radius:12px;background:#fff;transition:transform .2s}
+#ax [aria-checked=true] .sw{background:var(--v)}
+#ax [aria-checked=true] .sw i{transform:translateX(-20px)}
+#ax .x{min-height:44px;padding:0 6px 0 14px;margin-top:6px;border-radius:16px;background:color-mix(in srgb,var(--v) 15%,transparent)}
+#ax .x button{width:40px;height:40px;font-size:20px;color:var(--v)}
+#ax .go{width:100%;min-height:54px;border-radius:27px;margin-top:10px;font-weight:500;font-size:17px;background:var(--v);color:var(--surface-2)}
+#ax .go.off{background:var(--bg-neutral);color:var(--text-secondary)}
+#ax .go.in{margin-top:12px;min-height:48px}
+#ax .m{display:flex;align-items:center;justify-content:center;gap:12px;min-height:44px;text-align:center}
+#ax .m button{color:var(--v);min-height:44px;padding:0 6px;font-weight:500}
+</style>
+<div id="ax"><h2 class="sr-only">מסך רישום אוכל: לוחצים על מה שאכלתם, מוסיפים מאכל חדש ורואים כמה נשאר להיום</h2>
+<div id="axt"></div>
+<div class="find"><input type="text" id="axf" aria-label="חיפוש או מאכל חדש" placeholder="חיפוש או מאכל חדש" autocomplete="off" enterkeyhint="done"><button class="cam" data-x="cam" aria-label="צילום"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l1.6-2.5h6.8L17 8h3a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13" r="3.4"/></svg></button></div>
+<div id="axg"></div><div id="axe"></div>
+<button class="go" data-x="go" id="axb"></button>
+<div class="m s"><span id="axs" aria-live="polite" aria-atomic="true"></span><span id="axu"></span></div></div>
+<script>
+(()=>{
+const row=(name,k,p)=>{const m=name.match(/^(.*?)\s*\(([^()]*)\)$/);return{id:name,name,short:(m?m[1]:name).replace(/^סקופ /,''),sub:m&&!m[2].startsWith('יח')&&m[2].length<12?m[2]:'',k,p}};
+const API=(()=>{
+const h=location.hash.slice(1),j=h.indexOf('&t='),dec=s=>{try{return decodeURIComponent(s)}catch(e){return s}};
+const url=h.startsWith('u=')&&j>0?dec(h.slice(2,j)):'',token=j>0?dec(h.slice(j+3)):'';
+const ready=/^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/.test(url)&&token;
+const KEEP='achalti1';let last=null;
+const shape=r=>({items:r.items.map(x=>row(...x)),day:r.day});
+async function call(o,ms){
+ if(!ready)throw Error('setup');
+ const c=new AbortController(),t=setTimeout(()=>c.abort(),ms||30000);
+ try{const r=JSON.parse(await(await fetch(url,{method:'POST',body:JSON.stringify({token,...o}),signal:c.signal,credentials:'omit'})).text());
+  if(!r.ok)throw Error(r.error||'bad');try{localStorage.setItem(KEEP,JSON.stringify({items:r.items,day:r.day}))}catch(e){}return r}
+ finally{clearTimeout(t)}}
+const today=()=>new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Jerusalem'}).format(new Date(Date.now()-4*36e5));
+return{
+load:async cb=>{let old=null;if(ready)try{old=JSON.parse(localStorage.getItem(KEEP))}catch(e){}
+ if(old&&old.items&&old.day){if(old.day.date!==today())old.day={date:today(),k:0,p:0,open:0,train:false};cb(shape(old))}
+ return shape(await call({screen:'load'}))},
+photo:()=>new Promise(res=>{const i=document.createElement('input');i.type='file';i.accept='image/*';i.setAttribute('capture','environment');i.style.display='none';document.body.appendChild(i);
+ const end=v=>{i.remove();res(v)};i.addEventListener('cancel',()=>end(null));
+ i.addEventListener('change',()=>{const f=i.files[0];if(!f)return end(null);const u=URL.createObjectURL(f),m=new Image();m.onerror=()=>{URL.revokeObjectURL(u);end(null)};
+  m.onload=()=>{const s=Math.min(1,1100/Math.max(m.naturalWidth,m.naturalHeight)),c=document.createElement('canvas');c.width=Math.round(m.naturalWidth*s);c.height=Math.round(m.naturalHeight*s);c.getContext('2d').drawImage(m,0,0,c.width,c.height);URL.revokeObjectURL(u);
+   let q=.72,d;do{d=c.toDataURL('image/jpeg',q);q-=.15}while(d.length>9e5&&q>.2);end(d.slice(d.indexOf(',')+1))};m.src=u});i.click()}),
+log:async r=>{const b=JSON.stringify(r);if(!last||last.b!==b)last={b,id:Date.now().toString(36)+Math.random().toString(36).slice(2,8)};
+ const o=await call({screen:'log',batch:last.id,...r},45000);last=null;return{...shape(o),msg:'נרשם, אפשר לסגור',undo:o.undo}},
+undo:async id=>shape(await call({screen:'undo',batch:id}))}})();
+const ART={
+coffee:['#f1dfd0','<path d="M27 17h3a4 4 0 0 1 0 8h-3" fill="none" stroke="#7a4b32" stroke-width="2.6"/><path d="M10 14h18v11a7 7 0 0 1-7 7h-4a7 7 0 0 1-7-7z" fill="#7a4b32"/><path d="M12.5 16.5h13v3h-13z" fill="#d3a884"/><path d="M16 10.5c-1.5-2 1.5-2.5 0-4.5M22 10.5c-1.5-2 1.5-2.5 0-4.5" fill="none" stroke="#b08a70" stroke-width="1.8" stroke-linecap="round"/>'],
+bottle:['#d9e8ff','<path d="M16.5 5h7v4h-7z" fill="#1d4fa8"/><path d="M16.5 9h7c0 3 3.5 4 3.5 8v14a4 4 0 0 1-4 4h-6a4 4 0 0 1-4-4V17c0-4 3.5-5 3.5-8z" fill="#3b7de0"/><path d="M13 19h14v9H13z" fill="#fff"/><path d="M16 23.5h8" stroke="#3b7de0" stroke-width="2.2" stroke-linecap="round"/>'],
+cup:['#e6e0ff','<path d="M10 15h20l-2.2 16a3 3 0 0 1-3 2.6h-9.6a3 3 0 0 1-3-2.6z" fill="#fff"/><path d="M11 22h18l-.9 6H11.9z" fill="#7a5fe6"/><rect x="8.5" y="11.5" width="23" height="4.5" rx="2" fill="#6a4ce2"/><path d="M25 11.5 29 5" stroke="#a798ee" stroke-width="2.6" stroke-linecap="round"/>'],
+tub:['#dcf1e0','<path d="M8.5 17h23l-1.8 13a3 3 0 0 1-3 2.6H13.3a3 3 0 0 1-3-2.6z" fill="#fff"/><path d="M9.3 22.5h21.4l-.8 5.5H10.1z" fill="#3c9a5f"/><path d="M8.5 17c1-4 4-5 6-4 1.5-3 6-3 7 0 3-1.5 9-.5 10 4z" fill="#fffbe9"/>'],
+shaker:['#d5eef2','<path d="M12.5 14h15l-1.8 18a2.5 2.5 0 0 1-2.5 2.2h-6.4A2.5 2.5 0 0 1 14.3 32z" fill="#fff"/><path d="M13.2 21h13.6l-1.1 11a2.5 2.5 0 0 1-2.5 2.2h-6.4A2.5 2.5 0 0 1 14.3 32z" fill="#4fb3c4"/><rect x="11" y="9.5" width="18" height="5" rx="1.8" fill="#1c6f80"/><rect x="21" y="5.5" width="5" height="5" rx="1.5" fill="#1c6f80"/>'],
+shake:['#f8dfec','<path d="m22 12 3.5-8" stroke="#c23d7f" stroke-width="2.4" stroke-linecap="round"/><path d="M11.5 12h17l-2.2 20a2.6 2.6 0 0 1-2.6 2.3h-7.4a2.6 2.6 0 0 1-2.6-2.3z" fill="#fff"/><path d="M12.2 17.5c3-2 5 1.5 8 0s5-1 7.6 0l-1.5 14.5a2.6 2.6 0 0 1-2.6 2.3h-7.4a2.6 2.6 0 0 1-2.6-2.3z" fill="#b65fa8"/><circle cx="17.5" cy="25" r="1.7" fill="#7c3a86"/><circle cx="22.5" cy="28.5" r="1.7" fill="#7c3a86"/>'],
+salad:['#dff2d3','<circle cx="14" cy="16" r="5.5" fill="#58a944"/><circle cx="21" cy="13.5" r="6.5" fill="#7cc460"/><circle cx="28" cy="16.5" r="4.6" fill="#3f8f38"/><circle cx="17.5" cy="17" r="3.2" fill="#e2503f"/><circle cx="25" cy="17.5" r="2.8" fill="#e2503f"/><path d="M6.5 19.5h27a13.5 13.5 0 0 1-27 0z" fill="#fff"/><path d="M12 25.5a10 10 0 0 0 5 4" fill="none" stroke="#cfe3c4" stroke-width="2" stroke-linecap="round"/>'],
+avocado:['#eaf3c8','<path d="M20 5c4 0 5 4.5 6.5 9.5S31 21 31 25.5A10.5 10.5 0 0 1 20 36 10.5 10.5 0 0 1 9 25.5C9 21 12 19 13.5 14.5S16 5 20 5z" fill="#3f6b2c"/><path d="M20 8c2.5 0 3.3 3.5 4.6 7.6s4 6 4 9.9A8.3 8.3 0 0 1 20 33.5a8.3 8.3 0 0 1-8.6-8c0-3.9 2.7-5.8 4-9.9S17.5 8 20 8z" fill="#c9e07a"/><circle cx="20" cy="25.5" r="4.8" fill="#8a5330"/>'],
+egg:['#ffe9b3','<path d="M19 7c6 0 7 4 10.5 7.5S35 22 31 27s-8 6-13.5 5.5S7 28 6.5 21 12 7 19 7z" fill="#fff"/><circle cx="19.5" cy="20" r="6.5" fill="#f6a821"/><path d="M16 18.5a4 4 0 0 1 3-2.5" fill="none" stroke="#fdd685" stroke-width="1.8" stroke-linecap="round"/>'],
+bread:['#fbe3c6','<path d="M11 9h18c4.5 0 6.5 6 2.5 8.5V30a2.5 2.5 0 0 1-2.5 2.5H11A2.5 2.5 0 0 1 8.5 30V17.5C4.5 15 6.5 9 11 9z" fill="#b8743a"/><path d="M12 11.5h16c3 0 4 3.3 1 5V29a1.3 1.3 0 0 1-1.3 1.3H12.3A1.3 1.3 0 0 1 11 29V16.5c-3-1.7-2-5 1-5z" fill="#f0c78d"/>'],
+apple:['#ffdcd6','<path d="M20 14c3-3.5 12-2.5 12 7 0 7-5 13-8.5 13-1.5 0-2-.8-3.5-.8s-2 .8-3.5.8C13 34 8 28 8 21c0-9.5 9-10.5 12-7z" fill="#dc4438"/><path d="M20 13.5c0-3 .8-5 2.5-7" fill="none" stroke="#6f4326" stroke-width="2.2" stroke-linecap="round"/><path d="M22.5 9.5c1.5-3.5 5-4 7.5-3.5-.5 3-3.5 5-7.5 3.5z" fill="#5fae48"/><path d="M12.5 20c.3-2 1.3-3 2.8-3.4" fill="none" stroke="#f59a90" stroke-width="2" stroke-linecap="round"/>'],
+cracker:['#f3e6ca','<circle cx="20" cy="20" r="13" fill="#d9ab5e"/><circle cx="20" cy="20" r="10.5" fill="#f2d9a2"/><g fill="#fffaf0"><circle cx="16" cy="15.5" r="2"/><circle cx="23" cy="14.5" r="2"/><circle cx="26" cy="20.5" r="2"/><circle cx="19.5" cy="20.5" r="2"/><circle cx="14" cy="22" r="2"/><circle cx="18" cy="27" r="2"/><circle cx="24" cy="26" r="2"/></g>'],
+challah:['#ffe3ba','<path d="M5.5 23c0-7 6-11 14.5-11s14.5 4 14.5 11c0 4-3 6-6 6h-17c-3 0-6-2-6-6z" fill="#a85f22"/><g fill="#dc9440"><ellipse cx="11.5" cy="22" rx="4" ry="6" transform="rotate(35 11.5 22)"/><ellipse cx="20" cy="19.5" rx="4.3" ry="6.5" transform="rotate(35 20 19.5)"/><ellipse cx="28.5" cy="22" rx="4" ry="6" transform="rotate(35 28.5 22)"/></g>'],
+plate:['#e6e0ff','<circle cx="20" cy="20" r="12.5" fill="#fff"/><circle cx="20" cy="20" r="8" fill="#d3caf8"/>']};
+const KEY=[['קפה|אספרסו|(^| )תה( |$)','coffee'],['מעדן|יוגורט','cup'],['קוטג|גבינ|בולגרית|לבנה','tub'],['שייק','shake'],['iso|חלבון|סקופ','shaker'],['go|משקה|חלב|מים|קולה','bottle'],['סלט|ירק|מלפפון|חסה','salad'],['אבוקדו','avocado'],['ביצ|חביתה|אומלט','egg'],['חלה','challah'],['לחם|פית|טוסט|לחמני','bread'],['פריכי|קרקר|עוגי','cracker'],['פרי|תפוח|בננה|תות|ענב|אגס','apple']];
+const UN=[['יחידה','יחידות'],['כף','כפות'],['כפית','כפיות'],['כוס','כוסות'],['מנה','מנות'],['100 גרם','']];
+const $=x=>document.getElementById(x),esc=t=>String(t).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const f=v=>Math.round(v).toLocaleString('en-US'),q=v=>v%1?(v>1?Math.floor(v):'')+'½':String(v);
+const pic=n=>{const a=ART[(KEY.find(k=>new RegExp(k[0],'i').test(n))||[0,'plate'])[1]];return `<svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" fill="${a[0]}"/>${a[1]}</svg>`};
+const amount=(n,u)=>u===5?`${n*100} גרם`:n===.5?`חצי ${UN[u][0]}`:n===1?UN[u][0]:`${q(n)} ${UN[u][1]}`;
+let I=[],day={k:0,p:0,open:0,train:false},n={},ex=[],all=false,nf=null,pick=false,undo=null,busy=false;
+const T=()=>[day.train?2300:2050,185],norm=s=>s.trim().toLowerCase();
+const sum=k=>I.reduce((s,x)=>s+(n[x.id]||0)*(x[k]||0),0),cnt=()=>I.filter(x=>n[x.id]).length+ex.length;
+const say=(t,u)=>{$('axs').textContent=t||'';undo=u||null;$('axu').innerHTML=u?'<button data-x="undo">בטל</button>':''};
+function stat(name,unit,done,add,t){const r=t-done-add,w=v=>Math.max(0,Math.min(100,v/t*100));return `<div><div class="s">${name}</div><b>${f(Math.abs(r))}</b> <span class="s">${unit}${r<0?' מעל':''}</span><div class="bar"><i style="width:${w(done)}%"></i><i style="width:${Math.min(w(add),100-w(done))}%"></i></div></div>`}
+function head(){const t=T();$('axt').innerHTML=`<div class="row"><b style="font-size:17px">נשארו לך היום</b><button class="day" data-x="day" aria-pressed="${day.train}">${day.train?'יום אימון':'יום מנוחה'}</button></div><div class="top">${stat('קלוריות','קק״ל',day.k,sum('k'),t[0])}${stat('חלבון','גרם',day.p,sum('p'),t[1])}</div>`+(day.open?`<div class="s" style="margin:-8px 2px 12px">ועוד ${day.open===1?'פריט אחד שמחכה':day.open+' פריטים שמחכים'} להערכה</div>`:'')}
+const tile=x=>`<div class="t${n[x.id]?' on':''}"><button class="a" data-a="${esc(x.id)}" aria-label="הוסף ${esc(x.name)}">${pic(x.name)}<span><b>${esc(x.short)}</b><span class="s">${x.k==null?'אשלים ערכים בערב':esc(x.sub?x.sub+', ':'')+f(x.k)+' קק״ל'}</span></span></button>${n[x.id]?`<div class="q"><button data-d="${esc(x.id)}" aria-label="פחות ${esc(x.name)}">−</button><b>${q(n[x.id])}</b><button data-h="${esc(x.id)}" aria-label="עוד חצי ${esc(x.name)}">½</button><button data-a="${esc(x.id)}" aria-label="עוד ${esc(x.name)}">+</button></div>`:''}</div>`;
+function body(){
+ const s=norm($('axf').value);let h='';
+ if(nf){h=`<div class="p"><div class="row">${nf.lab?`<input type="text" id="axn" aria-label="שם המוצר" placeholder="שם המוצר, לא חובה" value="${esc(nf.name)}">`:`<h3>${esc(nf.name)}</h3>`}<button class="s" data-x="nx" style="min-height:40px;padding:0 8px">ביטול</button></div>
+<div class="row" style="margin-top:10px"><span>כמה אכלת?</span><span class="q" style="margin:0;gap:10px"><button data-n="-1" aria-label="פחות">−</button><b style="min-width:32px">${q(nf.n)}</b><button data-n="1" aria-label="יותר">+</button></span></div>
+<div class="c">${UN.map((u,i)=>`<button data-u="${i}" aria-pressed="${nf.u===i}">${u[0]}</button>`).join('')}</div>
+<button class="row l" data-x="lab"><span>${nf.photo?'טבלת הערכים צולמה':'צילום טבלת הערכים'}<br><span class="s">${nf.photo?'לחיצה תצלם שוב':'למוצר ארוז: הערכים יילקחו מהאריזה'}</span></span><span style="color:var(--v)">${nf.photo?'✓':'צלם'}</span></button>
+<button class="row l" data-x="sav" role="switch" aria-checked="${nf.save}"><span>שמור ברגילים<br><span class="s">${nf.save?'יופיע ברשימה גם בפעמים הבאות':'נרשם רק לארוחה הזו'}</span></span><span class="sw"><i></i></span></button>
+<button class="go in" data-x="nadd">הוסף לארוחה</button></div>`}
+ else{
+  if(pick)h+=`<div class="g" style="margin-bottom:10px"><button class="new pk" data-x="meal"><b>את הארוחה</b><br><span class="s">אעריך לפי הצלחת</span></button><button class="new pk" data-x="tab"><b>טבלת ערכים</b><br><span class="s">מוצר חדש, בלי להקליד</span></button></div>`;
+  const L=s?I.filter(x=>norm(x.name).includes(s)):all?I:I.filter((x,i)=>i<8||n[x.id]);
+  if(s&&!I.some(x=>norm(x.short)===s))h+=`<button class="new" data-x="new"><b>+ ${esc($('axf').value.trim())}</b><br><span class="s">מאכל חדש, לחיצה מוסיפה</span></button>`;
+  h+=`<div class="g">${L.map(tile).join('')}</div>`;
+  if(!s&&I.length>8)h+=`<button class="more" data-x="more">${all?'פחות':'כל הרגילים'}</button>`}
+ $('axg').innerHTML=h;
+ $('axe').innerHTML=ex.map((e,i)=>`<div class="x row"><span><b>${esc(e.name||'מוצר מהתמונה')}</b>${e.meal?'':', '+amount(e.n,e.u)}<br><span class="s">${e.meal?'אעריך מהתמונה':e.save?'חדש, יישמר ברגילים':'חדש, רק הפעם'}</span></span><button data-r="${i}" aria-label="הסר ${esc(e.name||'מוצר')}">×</button></div>`).join('');
+ const c=cnt(),k=sum('k'),b=$('axb');b.className='go'+(c&&!busy?'':' off');b.style.display=nf?'none':'';
+ b.textContent=busy?'רושם…':!c?'מה אכלת?':`רשום ${c===1?'פריט אחד':c+' פריטים'}${k?`, ${f(k)} קק״ל`:''}`}
+let man=null;const set=r=>{I=r.items;day={...r.day};if(man&&man.date===day.date)day.train=man.train};
+const draw=()=>{head();body()};
+const step=(id,v)=>{const w=Math.max(0,(n[id]||0)+v);if(w)n[id]=w;else delete n[id]};
+function start(){const name=$('axf').value.trim();if(!name)return;nf={name,n:1,u:0,save:false,photo:null};$('axf').value='';$('axf').blur();body()}
+async function send(){
+ if(!cnt()){say('לחץ על מה שאכלת, או כתוב מאכל חדש למעלה');return}
+ busy=true;say('');body();
+ try{const r=await API.log({items:I.filter(x=>n[x.id]).map(x=>({item:x.name,qty:n[x.id]})),extra:ex.map(e=>e.meal?{meal:1,photo:e.photo}:{name:e.name,unit:UN[e.u][0],qty:e.n,save:e.save,photo:e.photo})});
+  set(r);n={};ex=[];all=false;$('axf').value='';busy=false;draw();say(r.msg,r.undo)}
+ catch(e){busy=false;body();say('לא נרשם. בדוק את החיבור ולחץ שוב, הבחירה נשמרה')}}
+$('axf').addEventListener('input',()=>{if(!nf)body()});
+$('axg').addEventListener('input',e=>{if(e.target.id==='axn'&&nf)nf.name=e.target.value});
+$('axf').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();const s=norm($('axf').value);if(s&&!I.some(x=>norm(x.name).includes(s)))start();else $('axf').blur()}});
+$('ax').addEventListener('click',async e=>{const b=e.target.closest('button');if(!b||busy)return;const d=b.dataset;
+ if(d.a){step(d.a,1);say('')}else if(d.h)step(d.h,.5);else if(d.d)step(d.d,n[d.d]%1?-.5:-1);
+ else if(d.n){const v=nf.n+Number(d.n)*(nf.n+d.n*.1<2?.5:1);nf.n=Math.max(.5,v)}
+ else if(d.u)nf.u=+d.u;else if(d.r)ex.splice(+d.r,1);
+ else switch(d.x){
+  case'day':day.train=!day.train;man={date:day.date,train:day.train};break;
+  case'more':all=!all;break;
+  case'new':start();return;
+  case'nx':nf=null;break;
+  case'sav':nf.save=!nf.save;break;
+  case'lab':{const p=await API.photo(say);if(p&&nf)nf.photo=p;break}
+  case'nadd':nf.name=nf.name.trim();ex.push(nf);nf=null;say('');break;
+  case'cam':pick=!pick&&!nf;break;
+  case'meal':{const p=await API.photo(say);if(p){pick=false;ex.push({meal:1,name:'צילום ארוחה',photo:p})}break}
+  case'tab':{const p=await API.photo(say);if(p){pick=false;nf={name:'',lab:1,n:1,u:0,save:false,photo:p}}break}
+  case'undo':{const u=undo;say('');busy=true;body();try{const r=await API.undo(u);set(r);busy=false;draw();say('בוטל')}catch(x){busy=false;body();say('הביטול לא עבר, נסה שוב',u)}return}
+  case'go':send();return}
+ draw()});
+const show=r=>{if(busy)return;set(r);nf?head():draw()};
+API.load(show).then(show).catch(e=>say(e.message==='setup'?'פותחים את המסך מהקיצור "אכלתי" באייפון':'לא הצלחתי להתחבר. סגור ופתח שוב'));
+})();
+</script>
+
+<style>
+#ax{border:0;border-radius:0;max-width:520px;margin:0 auto;padding:16px 16px calc(12px + env(safe-area-inset-bottom));font-size:16px;box-sizing:border-box;-webkit-user-select:none;user-select:none}
+#ax input{-webkit-user-select:text;user-select:text}
+#ax b{font-weight:600}
+#ax>.go{position:sticky;bottom:calc(10px + env(safe-area-inset-bottom));z-index:2}
+</style>
+</body></html>

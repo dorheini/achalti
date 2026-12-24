@@ -82,7 +82,11 @@ async function call(o,ms){
  const c=new AbortController(),t=setTimeout(()=>c.abort(),ms||30000);
  const bad=(why,x)=>{const e=Error(why);e.why=why+(x?' ('+x+')':'');return e};
  try{let s,r;try{const a=await fetch(url,{method:'POST',body:JSON.stringify({token,...o}),signal:c.signal,credentials:'omit'});s=await a.text()}
-  catch(e){throw bad(!navigator.onLine?'אין חיבור לאינטרנט':e.name==='AbortError'?'הסקריפט לא ענה בזמן':'הסקריפט החזיר שגיאה, או שה-URL שלו לא נכון','קוד 1')}
+  catch(e){if(!navigator.onLine)throw bad('אין חיבור לאינטרנט');if(e.name==='AbortError')throw bad('הסקריפט לא ענה בזמן');
+   let up='';try{up=await(await fetch(url,{credentials:'omit'})).text()}catch(x){}
+   if(up.trim()==='forbidden')throw bad('ה-URL נכון, אבל הקוד החדש בסקריפט נכשל','קוד 1א');
+   let any=false;try{await fetch(url,{mode:'no-cors',credentials:'omit'});any=true}catch(x){}
+   throw bad(any?'גוגל ענתה, אבל לא הסקריפט: ה-URL בקיצור כנראה לא נכון':'אין גישה מהדף לגוגל',any?'קוד 1ב':'קוד 1ג')}
   if(s.trim()==='forbidden')throw bad('הסיסמה בקיצור לא תואמת לסקריפט','קוד 2');
   try{r=JSON.parse(s)}catch(e){throw bad('הסקריפט עדיין בגרסה הישנה','קוד 3')}
   if(!r.ok)throw bad('שגיאה בסקריפט',String(r.error||'קוד 4').slice(0,140));try{localStorage.setItem(KEEP,JSON.stringify({items:r.items,day:r.day}))}catch(e){}return r}

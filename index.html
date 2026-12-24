@@ -72,16 +72,20 @@ body{margin:0;font-family:-apple-system,system-ui,sans-serif;background:var(--su
 (()=>{
 const row=(name,k,p)=>{const m=name.match(/^(.*?)\s*\(([^()]*)\)$/);return{id:name,name,short:(m?m[1]:name).replace(/^סקופ /,''),sub:m&&!m[2].startsWith('יח')&&m[2].length<12?m[2]:'',k,p}};
 const API=(()=>{
-const h=location.hash.slice(1),j=h.indexOf('&t='),dec=s=>{try{return decodeURIComponent(s)}catch(e){return s}};
+const h=location.hash.slice(1),j=h.indexOf('&t='),dec=s=>{try{return decodeURIComponent(s).trim()}catch(e){return s.trim()}};
 const url=h.startsWith('u=')&&j>0?dec(h.slice(2,j)):'',token=j>0?dec(h.slice(j+3)):'';
 const ready=/^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/.test(url)&&token;
 const KEEP='achalti1';let last=null;
 const shape=r=>({items:r.items.map(x=>row(...x)),day:r.day});
 async function call(o,ms){
- if(!ready)throw Error('setup');
+ if(!ready)throw Error(h?'link':'setup');
  const c=new AbortController(),t=setTimeout(()=>c.abort(),ms||30000);
- try{const r=JSON.parse(await(await fetch(url,{method:'POST',body:JSON.stringify({token,...o}),signal:c.signal,credentials:'omit'})).text());
-  if(!r.ok)throw Error(r.error||'bad');try{localStorage.setItem(KEEP,JSON.stringify({items:r.items,day:r.day}))}catch(e){}return r}
+ const bad=(why,x)=>{const e=Error(why);e.why=why+(x?' ('+x+')':'');return e};
+ try{let s,r;try{const a=await fetch(url,{method:'POST',body:JSON.stringify({token,...o}),signal:c.signal,credentials:'omit'});s=await a.text()}
+  catch(e){throw bad(!navigator.onLine?'אין חיבור לאינטרנט':e.name==='AbortError'?'הסקריפט לא ענה בזמן':'הסקריפט החזיר שגיאה, או שה-URL שלו לא נכון','קוד 1')}
+  if(s.trim()==='forbidden')throw bad('הסיסמה בקיצור לא תואמת לסקריפט','קוד 2');
+  try{r=JSON.parse(s)}catch(e){throw bad('הסקריפט עדיין בגרסה הישנה','קוד 3')}
+  if(!r.ok)throw bad('שגיאה בסקריפט',String(r.error||'קוד 4').slice(0,140));try{localStorage.setItem(KEEP,JSON.stringify({items:r.items,day:r.day}))}catch(e){}return r}
  finally{clearTimeout(t)}}
 const today=()=>new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Jerusalem'}).format(new Date(Date.now()-4*36e5));
 return{
@@ -151,7 +155,7 @@ async function send(){
  busy=true;say('');body();
  try{const r=await API.log({items:I.filter(x=>n[x.id]).map(x=>({item:x.name,qty:n[x.id]})),extra:ex.map(e=>e.meal?{meal:1,photo:e.photo}:{name:e.name,unit:UN[e.u][0],qty:e.n,save:e.save,photo:e.photo})});
   set(r);n={};ex=[];all=false;$('axf').value='';busy=false;draw();say(r.msg,r.undo)}
- catch(e){busy=false;body();say('לא נרשם. בדוק את החיבור ולחץ שוב, הבחירה נשמרה')}}
+ catch(e){busy=false;body();say('לא נרשם: '+(e.why||'אין חיבור')+'. הבחירה נשמרה, לחץ שוב')}}
 $('axf').addEventListener('input',()=>{if(!nf)body()});
 $('axg').addEventListener('input',e=>{if(e.target.id==='axn'&&nf)nf.name=e.target.value});
 $('axf').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();const s=norm($('axf').value);if(s&&!I.some(x=>norm(x.name).includes(s)))start();else $('axf').blur()}});
@@ -173,8 +177,9 @@ $('ax').addEventListener('click',async e=>{const b=e.target.closest('button');if
   case'undo':{const u=undo;say('');busy=true;body();try{const r=await API.undo(u);set(r);busy=false;draw();say('בוטל')}catch(x){busy=false;body();say('הביטול לא עבר, נסה שוב',u)}return}
   case'go':send();return}
  draw()});
-const show=r=>{if(busy)return;set(r);nf?head():draw()};
-API.load(show).then(show).catch(e=>say(e.message==='setup'?'פותחים את המסך מהקיצור "אכלתי" באייפון':'לא הצלחתי להתחבר. סגור ופתח שוב'));
+const show=r=>{if(busy)return;set(r);if(undo==null)say('');nf?head():draw()};
+$('axb').className='go off';$('axb').textContent='טוען…';
+API.load(show).then(show).catch(e=>{if(!I.length)$('axb').style.display='none';say(e.message==='setup'?'פותחים את המסך מהקיצור "אכלתי" באייפון':e.message==='link'?'הכתובת בקיצור לא שלמה: צריך את ה-URL של הסקריפט ואת הסיסמה':e.why||'לא הצלחתי להתחבר. סגור ופתח שוב')});
 })();
 </script>
 

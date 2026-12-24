@@ -50,6 +50,7 @@ body{margin:0;font-family:-apple-system,system-ui,sans-serif;background:var(--su
 #ax .c button{min-height:38px;padding:0 14px;border-radius:19px;background:var(--surface-2)}
 #ax .c [aria-pressed=true]{background:var(--v);color:var(--surface-2)}
 #ax .l{width:100%;min-height:50px;text-align:right;border-top:.5px solid var(--border)}
+#ax .th{width:44px;height:44px;border-radius:10px;object-fit:cover;flex:none;display:block}
 #ax .sw{width:50px;height:30px;border-radius:15px;padding:3px;box-sizing:border-box;flex:none;background:var(--border-strong);transition:background .2s}
 #ax .sw i{display:block;width:24px;height:24px;border-radius:12px;background:#fff;transition:transform .2s}
 #ax [aria-checked=true] .sw{background:var(--v)}
@@ -96,11 +97,15 @@ return{
 load:async cb=>{let old=null;if(ready)try{old=JSON.parse(localStorage.getItem(KEEP))}catch(e){}
  if(old&&old.items&&old.day){if(old.day.date!==today())old.day={date:today(),k:0,p:0,open:0,train:false};cb(shape(old))}
  return shape(await call({screen:'load'}))},
-photo:()=>new Promise(res=>{const i=document.createElement('input');i.type='file';i.accept='image/*';i.setAttribute('capture','environment');i.style.display='none';document.body.appendChild(i);
- const end=v=>{i.remove();res(v)};i.addEventListener('cancel',()=>end(null));
- i.addEventListener('change',()=>{const f=i.files[0];if(!f)return end(null);const u=URL.createObjectURL(f),m=new Image();m.onerror=()=>{URL.revokeObjectURL(u);end(null)};
-  m.onload=()=>{const s=Math.min(1,1100/Math.max(m.naturalWidth,m.naturalHeight)),c=document.createElement('canvas');c.width=Math.round(m.naturalWidth*s);c.height=Math.round(m.naturalHeight*s);c.getContext('2d').drawImage(m,0,0,c.width,c.height);URL.revokeObjectURL(u);
-   let q=.72,d;do{d=c.toDataURL('image/jpeg',q);q-=.15}while(d.length>9e5&&q>.2);end(d.slice(d.indexOf(',')+1))};m.src=u});i.click()}),
+photo:say=>new Promise(res=>{const i=document.createElement('input');i.type='file';i.accept='image/*';i.setAttribute('capture','environment');i.style.cssText='position:absolute;width:1px;height:1px;opacity:0';document.body.appendChild(i);
+ let done=false,busy=false;const end=(v,m)=>{if(done)return;done=true;i.remove();say(m||'');res(v)};
+ const take=()=>{const f=i.files&&i.files[0];if(!f||busy||done)return;busy=true;say('מעבד את התמונה…');
+  const u=URL.createObjectURL(f),m=new Image(),fail=()=>{URL.revokeObjectURL(u);end(null,'לא הצלחתי לקרוא את התמונה ('+(f.type||'סוג לא ידוע')+', '+Math.round(f.size/1024)+' KB)')};
+  m.onerror=fail;m.onload=()=>{try{const s=Math.min(1,1100/Math.max(m.naturalWidth,m.naturalHeight)),c=document.createElement('canvas');c.width=Math.round(m.naturalWidth*s);c.height=Math.round(m.naturalHeight*s);c.getContext('2d').drawImage(m,0,0,c.width,c.height);
+   let q=.72,d;do{d=c.toDataURL('image/jpeg',q);q-=.15}while(d.length>9e5&&q>.2);URL.revokeObjectURL(u);d.startsWith('data:image/jpeg')&&d.length>2000?end(d.slice(d.indexOf(',')+1)):fail()}catch(e){fail()}};m.src=u};
+ i.addEventListener('change',take);i.addEventListener('input',take);
+ /* iOS can report a cancel although a photo was taken, so look again before giving up */
+ i.addEventListener('cancel',()=>{let n=0;const t=setInterval(()=>{take();if(busy||done||++n>8){clearInterval(t);if(!busy)end(null)}},250)});i.click()}),
 log:async r=>{const b=JSON.stringify(r);if(!last||last.b!==b)last={b,id:Date.now().toString(36)+Math.random().toString(36).slice(2,8)};
  const o=await call({screen:'log',batch:last.id,...r},45000);last=null;return{...shape(o),msg:'נרשם, אפשר לסגור',undo:o.undo}},
 undo:async id=>shape(await call({screen:'undo',batch:id}))}})();
@@ -137,7 +142,7 @@ function body(){
  if(nf){h=`<div class="p"><div class="row">${nf.lab?`<input type="text" id="axn" aria-label="שם המוצר" placeholder="שם המוצר, לא חובה" value="${esc(nf.name)}">`:`<h3>${esc(nf.name)}</h3>`}<button class="s" data-x="nx" style="min-height:40px;padding:0 8px">ביטול</button></div>
 <div class="row" style="margin-top:10px"><span>כמה אכלת?</span><span class="q" style="margin:0;gap:10px"><button data-n="-1" aria-label="פחות">−</button><b style="min-width:32px">${q(nf.n)}</b><button data-n="1" aria-label="יותר">+</button></span></div>
 <div class="c">${UN.map((u,i)=>`<button data-u="${i}" aria-pressed="${nf.u===i}">${u[0]}</button>`).join('')}</div>
-<button class="row l" data-x="lab"><span>${nf.photo?'טבלת הערכים צולמה':'צילום טבלת הערכים'}<br><span class="s">${nf.photo?'לחיצה תצלם שוב':'למוצר ארוז: הערכים יילקחו מהאריזה'}</span></span><span style="color:var(--v)">${nf.photo?'✓':'צלם'}</span></button>
+<button class="row l" data-x="lab"><span>${nf.photo?'טבלת הערכים צולמה':'צילום טבלת הערכים'}<br><span class="s">${nf.photo?'לחיצה תצלם שוב':'למוצר ארוז: הערכים יילקחו מהאריזה'}</span></span>${thumb(nf.photo)||`<span style="color:var(--v)">${nf.photo?'✓':'צלם'}</span>`}</button>
 <button class="row l" data-x="sav" role="switch" aria-checked="${nf.save}"><span>שמור ברגילים<br><span class="s">${nf.save?'יופיע ברשימה גם בפעמים הבאות':'נרשם רק לארוחה הזו'}</span></span><span class="sw"><i></i></span></button>
 <button class="go in" data-x="nadd">הוסף לארוחה</button></div>`}
  else{
@@ -147,10 +152,11 @@ function body(){
   h+=`<div class="g">${L.map(tile).join('')}</div>`;
   if(!s&&I.length>8)h+=`<button class="more" data-x="more">${all?'פחות':'כל הרגילים'}</button>`}
  $('axg').innerHTML=h;
- $('axe').innerHTML=ex.map((e,i)=>`<div class="x row"><span><b>${esc(e.name||'מוצר מהתמונה')}</b>${e.meal?'':', '+amount(e.n,e.u)}<br><span class="s">${e.meal?'אעריך מהתמונה':e.save?'חדש, יישמר ברגילים':'חדש, רק הפעם'}</span></span><button data-r="${i}" aria-label="הסר ${esc(e.name||'מוצר')}">×</button></div>`).join('');
+ $('axe').innerHTML=ex.map((e,i)=>`<div class="x row">${thumb(e.photo)}<span style="flex:1"><b>${esc(e.name||'מוצר מהתמונה')}</b>${e.meal?'':', '+amount(e.n,e.u)}<br><span class="s">${e.meal?'אעריך מהתמונה':(e.save?'חדש, יישמר ברגילים':'חדש, רק הפעם')+(e.photo?', עם תמונה':'')}</span></span><button data-r="${i}" aria-label="הסר ${esc(e.name||'מוצר')}">×</button></div>`).join('');
  const c=cnt(),k=sum('k'),b=$('axb');b.className='go'+(c&&!busy?'':' off');b.style.display=nf?'none':'';
  b.textContent=busy?'רושם…':!c?'מה אכלת?':`רשום ${c===1?'פריט אחד':c+' פריטים'}${k?`, ${f(k)} קק״ל`:''}`}
 let man=null;const set=r=>{I=r.items;day={...r.day};if(man&&man.date===day.date)day.train=man.train};
+const thumb=p=>p&&p.length>500?`<img class="th" alt="" src="data:image/jpeg;base64,${esc(p)}">`:'';
 const draw=()=>{head();body()};
 const step=(id,v)=>{const w=Math.max(0,(n[id]||0)+v);if(w)n[id]=w;else delete n[id]};
 function start(){const name=$('axf').value.trim();if(!name)return;nf={name,n:1,u:0,save:false,photo:null};$('axf').value='';$('axf').blur();body()}
